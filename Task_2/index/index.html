@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectly - Social Space</title>
+  <link rel="stylesheet" href="/style/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="#" data-page="home"><span class="logo-mark">C</span> connectly<span class="dot">.</span></a>
+
+      <div class="profile-mini">
+        <div class="avatar">K</div>
+        <div><strong id="sideName">Kiruthika</strong><small>@kiruthika</small></div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="explore"><span>⌕</span> Explore</button>
+        <button class="nav-link" data-page="messages"><span>✉</span> Messages</button>
+        <button class="nav-link" data-page="notifications"><span>♧</span> Notifications</button>
+        <button class="nav-link" data-page="profile"><span>◉</span> My Profile</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="online-note"><span></span> Your space, your people.</div>
+        <p>CONNECTLY © 2026</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR COMMUNITY</p>
+          <h1 id="pageTitle">Home</h1>
+        </div>
+        <button class="create-top" id="topCreate">＋ Create post</button>
+      </header>
+
+      <section class="page active" id="homePage">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">MONDAY MOTIVATION · EVERY DAY</p>
+            <h2>Your world.<br><span>Your conversations.</span></h2>
+            <p class="muted">Share ideas, discover people and stay connected.</p>
+          </div>
+          <div class="welcome-symbol">✳</div>
+        </div>
+
+        <div class="stories">
+          <div class="story-heading"><h3>People to discover</h3><span>COMMUNITY</span></div>
+          <div class="story-list">
+            <button class="story" data-story="Your update"><span class="story-ring add-ring">＋</span><small>Your update</small></button>
+            <button class="story" data-story="Aarav"><span class="story-ring s1">A</span><small>Aarav</small></button>
+            <button class="story" data-story="Meera"><span class="story-ring s2">M</span><small>Meera</small></button>
+            <button class="story" data-story="Rahul"><span class="story-ring s3">R</span><small>Rahul</small></button>
+            <button class="story" data-story="Diya"><span class="story-ring s4">D</span><small>Diya</small></button>
+          </div>
+        </div>
+
+        <section class="composer panel" id="composer">
+          <div class="composer-top">
+            <div class="avatar">K</div>
+            <textarea id="postInput" maxlength="500" placeholder="What's happening in your world?"></textarea>
+          </div>
+          <div class="composer-bottom">
+            <span id="charCount">0 / 500</span>
+            <button class="primary-btn" id="publishBtn">Publish post ↗</button>
+          </div>
+        </section>
+
+        <div class="feed-heading"><h3>Latest conversations</h3><span>YOUR FEED</span></div>
+        <div id="homeFeed" class="feed"></div>
+      </section>
+
+      <section class="page" id="explorePage">
+        <div class="section-intro">
+          <p class="eyebrow">FIND YOUR COMMUNITY</p>
+          <h2>Explore Connectly</h2>
+          <p class="muted">Discover conversations and people.</p>
+        </div>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search posts or people..."></div>
+        <div class="feed" id="exploreFeed"></div>
+      </section>
+
+      <section class="page" id="messagesPage">
+        <div class="section-intro">
+          <p class="eyebrow">STAY IN TOUCH</p>
+          <h2>Your messages</h2>
+          <p class="muted">A local chat demo for your Connectly preview.</p>
+        </div>
+        <div class="chat-layout panel">
+          <div class="chat-people">
+            <button class="person active" data-chat="Aarav"><span class="avatar a1">A</span><span><b>Aarav</b><small>Hey! How are you?</small></span></button>
+            <button class="person" data-chat="Meera"><span class="avatar a2">M</span><span><b>Meera</b><small>That sounds great!</small></span></button>
+            <button class="person" data-chat="Rahul"><span class="avatar a3">R</span><span><b>Rahul</b><small>See you soon.</small></span></button>
+          </div>
+          <div class="chat-area">
+            <div class="chat-header"><span class="avatar a1" id="chatAvatar">A</span><div><b id="chatName">Aarav</b><small>Demo conversation</small></div></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Write a message..." autocomplete="off"><button class="primary-btn">Send</button></form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="notificationsPage">
+        <div class="section-intro"><p class="eyebrow">WHAT'S NEW</p><h2>Notifications</h2><p class="muted">Your latest Connectly activity.</p></div>
+        <div class="panel notification-list" id="notificationList"></div>
+      </section>
+
+      <section class="page" id="profilePage">
+        <div class="profile-cover"></div>
+        <div class="profile-card panel">
+          <div class="profile-avatar avatar">K</div>
+          <button class="outline-btn edit-profile" id="editProfileBtn">Edit profile</button>
+          <h2 id="profileName">Kiruthika</h2>
+          <p class="muted" id="profileHandle">@kiruthika</p>
+          <p id="profileBio">Computer Science student | Learning, building and connecting.</p>
+          <div class="profile-stats"><span><b id="postCount">0</b> Posts</span><span><b id="followerCount">128</b> Followers</span><span><b id="followingCount">86</b> Following</span></div>
+        </div>
+        <div class="feed-heading"><h3>Your posts</h3><span>YOUR ACTIVITY</span></div>
+        <div class="feed" id="profileFeed"></div>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <div class="right-card panel">
+        <p class="eyebrow">TRENDING NOW</p>
+        <h3>Popular topics</h3>
+        <div class="trend"><small>01 · TECHNOLOGY</small><b>#BuildInPublic</b><span>2.4k conversations</span></div>
+        <div class="trend"><small>02 · COMMUNITY</small><b>#CreativeMinds</b><span>1.8k conversations</span></div>
+        <div class="trend"><small>03 · LEARNING</small><b>#DailyLearning</b><span>980 conversations</span></div>
+      </div>
+      <div class="right-card panel">
+        <p class="eyebrow">SUGGESTED PEOPLE</p>
+        <h3>Meet someone new</h3>
+        <div class="suggestion"><span class="avatar a1">A</span><div><b>Aarav</b><small>@aarav</small></div><button class="follow-btn" data-follow="Aarav">Follow</button></div>
+        <div class="suggestion"><span class="avatar a2">M</span><div><b>Meera</b><small>@meera</small></div><button class="follow-btn" data-follow="Meera">Follow</button></div>
+        <div class="suggestion"><span class="avatar a3">R</span><div><b>Rahul</b><small>@rahul</small></div><button class="follow-btn" data-follow="Rahul">Follow</button></div>
+      </div>
+      <p class="right-footer">Made for meaningful connections.<br>Privacy · Terms · About</p>
+    </aside>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="../script/script.js"></script>
+</body>
+</html>
